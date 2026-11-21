@@ -315,20 +315,20 @@ A `.p12` file is protected as a whole: the contents are encrypted, and the bundl
 ```sh
 $ openssl pkcs12 -in demo.p12 -info -noout
 
-MAC: sha256, Iteration 2048                       ← ② integrity: covers the WHOLE file
+MAC: sha256, Iteration 2048                       ← 2 integrity: covers the WHOLE file
 MAC length: 32, salt length: 16
-PKCS7 Encrypted data: PBES2, PBKDF2, AES-256-CBC  ← ① confidentiality: container holding…
+PKCS7 Encrypted data: PBES2, PBKDF2, AES-256-CBC  ← 1 confidentiality: container holding…
 Certificate bag                                       …the certificate (encrypted)
 PKCS7 Data                                        ← a plain container holding…
 Shrouded Keybag: PBES2, PBKDF2, AES-256-CBC           …the private key, encrypted on its own
 ```
 
-### ② Integrity: a MAC over everything
+### (2) Integrity: a MAC over everything
 The MAC (HMAC-SHA256 here) is computed over the entire contents with another key derived from the password. If anyone changes, swaps or removes any part (a certificate, the key, a bag), the MAC check fails when the file is opened. PEM has nothing like this.
 
 Both usually come from the same password. A weak password breaks both protections at once. The iteration count ;2048 for OpenSSL; 10,000 by default  JDK 25
 
-## ① Encryption keys: PBKDF2 (via PBES2)
+## (1) Encryption keys: PBKDF2 (via PBES2)
 Every encrypted item (the key bag, the certificate container) gets its own random salt:
 
 ```sh
@@ -336,7 +336,7 @@ AES-256 key = PBKDF2-HMAC-SHA256(password, salt_item, iterations, 32 bytes)
 IV          = random, stored in the file next to the salt   ← not derived from the password
 ```
 
-## ② The MAC key: the PKCS#12 KDF
+## (2) The MAC key: the PKCS#12 KDF
 The MAC key comes from an older KDF defined in the PKCS#12 standard itself (RFC 7292, Appendix B), not from PBKDF2. Its distinctive feature is a "purpose byte" mixed into the derivation
 
 ```java
@@ -381,14 +381,14 @@ PBMAC1 (defined in PKCS #5 v2.1 / RFC 8018) uses PBKDF2 to derive the key and th
      AES-256 key K₁                 AES-256 key K₂                  HMAC key K₃
             │                              │                               │
             ▼                              ▼                               │
- ┌─────────────────────┐        ┌─────────────────────┐                    │
- │ AES-256-CBC(K₁, IV₁)│        │ AES-256-CBC(K₂, IV₂)│                    │
- │ ← private key       │        │ ← certificate(s)     │                    │
- │ (IV₁ random)        │        │ (IV₂ random)        │                    │
- └──────────┬──────────┘        └──────────┬──────────┘                    │
+ ┌─────────────────────┐        ┌──────────────────────┐                   │
+ │ AES-256-CBC(K₁, IV₁)│        │ AES-256-CBC(K₂, IV₂) │                   │
+ │ ← private key       │        │ ← certificate(s)     │                   │
+ │ (IV₁ random)        │        │ (IV₂ random)         │                   │
+ └──────────┬──────────┘        └──────────┬───────────┘                   │
             ▼                              ▼                               │
    "Shrouded Keybag"              "PKCS7 Encrypted data"                   │
-   (encrypted private key)        (encrypted certificate bag)               │
+   (encrypted private key)        (encrypted certificate bag)              │
             │                              │                               │
             └──────────────┬───────────────┘                               │
                            ▼                                               │
@@ -398,12 +398,12 @@ PBMAC1 (defined in PKCS #5 v2.1 / RFC 8018) uses PBKDF2 to derive the key and th
                  └─────────┬─────────┘                    ▼
                            │                         32-byte MAC
                            ▼                              │
- ┌─────────────────────────────────────────────────────────────────────────┐
- │ demo.p12                                                                │
- │  • AuthenticatedSafe: encrypted key bag + encrypted cert bag            │
+ ┌───────────────────────────────────────────────────────────────────────────┐
+ │ demo.p12                                                                  │
+ │  • AuthenticatedSafe: encrypted key bag + encrypted cert bag              │
  │  • stored in the clear next to each item: salt₁/IV₁, salt₂/IV₂, iterations│
- │  • MacData: MAC value + salt₃ + iterations                              │
- └─────────────────────────────────────────────────────────────────────────┘
+ │  • MacData: MAC value + salt₃ + iterations                                │
+ └───────────────────────────────────────────────────────────────────────────┘
 ```
 
 Stored in the file: salts, IVs, iteration counts, algorithm names, the ciphertexts, and the MAC.
@@ -417,7 +417,7 @@ password ──► PKCS#12 KDF(salt₃, purpose 3) ──► K₃ ──► reco
                                        ▼ no                          ▼ yes
                          "wrong password or file was          file is intact
                           tampered with" → stop                       │
-                                                                       ▼
+                                                                      ▼ 
             password ──► PBKDF2(salt₂) ──► K₂ ──► decrypt ──► certificate(s)
             password ──► PBKDF2(salt₁) ──► K₁ ──► decrypt ──► private key
 ```
@@ -601,29 +601,29 @@ if (password != null && !certProtectionAlgorithm.equalsIgnoreCase("NONE")) {
 demo.p12 bytes
    │
    ▼
-① parse PFX                                                   lines 1965-1971
+1 parse PFX                                                   lines 1965-1971
    SEQUENCE → INTEGER version   (must be 3, else "not in version 3 format")
    │
    ▼
-② open the outer ContentInfo → authSafeData                  lines 1979-1986
+2 open the outer ContentInfo → authSafeData                  lines 1979-1986
    must be pkcs7-data, else "public key protected PKCS12 not supported"
    authSafeData = the exact bytes the MAC was computed over  ◄──────────────┐
    │                                                                        │
    ▼                                                                        │
-③ for each container in the AuthenticatedSafe                              │
+3 for each container in the AuthenticatedSafe                               │
    ├── pkcs7-data (keys) ──► loadSafeContents()                             │
    │     key bags are stored STILL ENCRYPTED                                │
    │     (just parsed, with alias = friendlyName, keyId = localKeyID)       │
    │                                                                        │
-   └── pkcs7-encryptedData (certificates)                                    │
-         if password == null → SKIP it (certificates lost, no error!)        │
+   └── pkcs7-encryptedData (certificates)                                   │
+         if password == null → SKIP it (certificates lost, no error!)       │
          read PBES2 params: salt₂, IV₂, iterations                          │
          iterations > MAX_ITERATION_COUNT? → reject                         │
-         password ──PBKDF2(salt₂)──► K₂ ──AES decrypt──► certificate bags    │
+         password ──PBKDF2(salt₂)──► K₂ ──AES decrypt──► certificate bags   │
          wrong password → "keystore password was incorrect"   (line 2109)   │
    │                                                                        │
    ▼                                                                        │
-④ MacData present?                                                          
+4 MacData present?                                                          
    ├── no  → macAlgorithm = "NONE", carry on (no integrity check!)          │
    └── yes (and password != null)                                           │
          read MacData: algorithm (sha256), MAC value, salt₃, iterations     │
@@ -635,7 +635,7 @@ demo.p12 bytes
          └── yes → continue
    │
    ▼
-⑤ match keys to certificates                                 lines 2184+
+5 match keys to certificates                                 lines 2184+
    for each key: find the certificate with the same localKeyID,
    then follow issuer links to build the chain (with loop detection)
    │
@@ -687,7 +687,7 @@ openssl enc -d -aes-256-cbc -K <K₂> -iv <IV₂>  →  certBag / x509Certificat
 ```sh
 static byte[] derive(char[] chars, byte[] salt, int ic, int n, int type,
                      String hashAlgo, int blockLength) {
-    // ① password → UTF-16 big-endian ("BMPString") + 2-byte NUL terminator
+    // 1 password → UTF-16 big-endian ("BMPString") + 2-byte NUL terminator
     int length = chars.length * 2 + 2;
     for (...) {
         passwd[j]   = (byte) ((chars[i] >>> 8) & 0xFF);
@@ -697,10 +697,10 @@ static byte[] derive(char[] chars, byte[] salt, int ic, int n, int type,
     int v = blockLength;                       // 64: SHA-256's block size
     int u = sha.getDigestLength();             // 32: SHA-256's output size
 
-    // ② the purpose block: 64 copies of the purpose byte
+    // 2 the purpose block: 64 copies of the purpose byte
     Arrays.fill(D, (byte) type);               // type = 3 → MAC_KEY
 
-    // ③ salt and password each repeated to fill 64-byte blocks, then joined
+    // 3 salt and password each repeated to fill 64-byte blocks, then joined
     concat(salt,   I, 0, s);
     concat(passwd, I, s, p);
 
@@ -713,7 +713,7 @@ static byte[] derive(char[] chars, byte[] salt, int ic, int n, int type,
         System.arraycopy(Ai, 0, key, u * i, Math.min(n, u));
         if (i + 1 == c) break;                 // enough bytes → done
 
-        // ④ need more output: modify I and go round again
+        // 4 need more output: modify I and go round again
         concat(Ai, B, 0, v);  addOne(v, B);    // B = (A repeated to 64 bytes) + 1
         for (int j = 0; j < I.length; j += v)
             addTwo(v, B, I, j);                // add B into every 64-byte block of I
@@ -914,11 +914,11 @@ An HSM (Hardware Security Module) is a dedicated, tamper-resistant computer whos
 ```sh
         your server (application)                     HSM (tamper-resistant box)
  ┌──────────────────────────────────┐          ┌─────────────────────────────────────┐
- │                                  │  ① "create an EC P-256 key"                   │
+ │                                  │  1 "create an EC P-256 key"                   │
  │                                  │ ───────────────────────────►  generates key    │
- │                                  │  ◄─────── handle #42 + PUBLIC key    🔑 #42    │
+ │                                  │  ◄─────── handle #42 + PUBLIC key    key #42  │
  │                                  │                                (stays here)    │
- │  needs a signature over          │  ② "sign these bytes with #42"                │
+ │  needs a signature over          │  2 "sign these bytes with #42"                │
  │  the TLS transcript / a JWT      │ ───────────────────────────►  signs inside     │
  │                                  │  ◄─────────────── signature                    │
  │                                  │                                                │

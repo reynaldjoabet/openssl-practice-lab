@@ -975,18 +975,18 @@ The letter says who writes with it: `c` means the client writes (sends) with it,
 The server is the mirror image: it writes with `s … traffic` and reads with `c … traffic`.
 ```sh
 Handshake Secret
-   │  ① kd.deriveKey("TlsSaltSecret")                     Expand, label "derived", context Hash("")
+   │  (1) kd.deriveKey("TlsSaltSecret")                     Expand, label "derived", context Hash("")
    ▼
 saltSecret
-   │  ② hkdf.deriveKey("TlsMasterSecret", Extract(salt, zeros))
+   │  (2) hkdf.deriveKey("TlsMasterSecret", Extract(salt, zeros))
    ▼
 Master Secret
-   │  ③ new SSLSecretDerivation(shc, masterSecret)        takes a transcript snapshot: ClientHello … server Finished
-   │  ④ secretKD.deriveKey("TlsServerAppTrafficSecret")  Expand, "s ap traffic"
+   │  (3) new SSLSecretDerivation(shc, masterSecret)        takes a transcript snapshot: ClientHello … server Finished
+   │  (4) secretKD.deriveKey("TlsServerAppTrafficSecret")  Expand, "s ap traffic"
    ▼
 s ap traffic
-   │  ⑤ kdg.createKeyDerivation(shc, writeSecret)         T13TrafficKeyDerivation
-   │  ⑥ writeKD.deriveKey("TlsKey")                      Expand, "key" → 16/32 bytes
+   │  (5) kdg.createKeyDerivation(shc, writeSecret)         T13TrafficKeyDerivation
+   │  (6) writeKD.deriveKey("TlsKey")                      Expand, "key" → 16/32 bytes
    │     writeKD.deriveData("TlsIv")                     Expand, "iv"  → 12 bytes
    ▼
 writeKey + writeIv
@@ -1055,7 +1055,7 @@ Here the Early Secret is a public constant, `HKDF-Extract(0, 0)`, identical for 
 - *resumption with a PSK*
 The PSK comes from a session ticket issued in an earlier connection (the r`es master → NewSessionTicket` path). There are three steps.
 
-① The client sends a binder in its ClientHello 
+1 The client sends a binder in its ClientHello 
 
 ```sh
 binder key = Expand(Extract(0, PSK), "tls13 res binder", Hash(""))   ← Early Secret computed inside, not named
@@ -1064,7 +1064,7 @@ binder     = HMAC(finished key from binder key, hash of partial ClientHello)
 
 This proves the client actually holds the PSK, not just a copied ticket. The code computes the Early Secret inline here with a combined Extract-then-Expand call, because it's needed before ServerHello exists.
 
-② The server checks the binder and accepts the PSK.
+2 The server checks the binder and accepts the PSK.
 
 ```sh
 setUpPskKD(shc, shc.resumingSession.consumePreSharedKey());
@@ -1082,7 +1082,7 @@ The client does the same when it reads ServerHello and sees the PSK was accepted
 
 `consumePreSharedKey() `removes the PSK from the session, so each ticket's PSK can only be used once.
 
-③ The Handshake Secret is derived the same way as in Case 1, except that in `t13DeriveKey`, `kd` is now not null. The if (`kd == null`) block is skipped, and the salt comes from the PSK-based Early Secret:
+3 The Handshake Secret is derived the same way as in Case 1, except that in `t13DeriveKey`, `kd` is now not null. The if (`kd == null`) block is skipped, and the salt comes from the PSK-based Early Secret:
 ```sh
 Early Secret (from PSK) ──"derived"──► salt ──Extract(salt, ECDHE)──► Handshake Secret
 ```
@@ -1169,11 +1169,11 @@ The public keys have to travel across the network somehow, and `key_share` is th
 The client generates the key pair first, then puts its public half into `key_share`
 
 ```java
-SSLPossession[] poses = ke.createPossessions(chc);   // ① generate the key pair
+SSLPossession[] poses = ke.createPossessions(chc);   // (1) generate the key pair
 for (SSLPossession pos : poses) {
-    chc.handshakePossessions.add(pos);               // ② keep it, private key included, for later
+    chc.handshakePossessions.add(pos);               // (2) keep it, private key included, for later
     if (pos instanceof NamedGroupPossession) {
-        return pos.encode();                         // ③ return only the PUBLIC key bytes → key_share
+        return pos.encode();                         // (3) return only the PUBLIC key bytes → key_share
     }
 }
 ```
@@ -1393,12 +1393,12 @@ A client is allowed to send an empty `Certificate` message, meaning "I have no c
 ```java
 Validator v = checkTrustedInit(chain, authType, checkClientTrusted);   // PKIX validator over your truststore
 ...
-trustedChain = v.validate(chain, null, responseList,                   // ① chain validation
+trustedChain = v.validate(chain, null, responseList,                   // (1) chain validation
         constraints, checkClientTrusted ? null : authType);
 
 String identityAlg = sslSocket.getSSLParameters().getEndpointIdentificationAlgorithm();
 if (identityAlg != null && !identityAlg.isEmpty()) {
-    checkIdentity(session, trustedChain, identityAlg, checkClientTrusted);   // ② hostname check
+    checkIdentity(session, trustedChain, identityAlg, checkClientTrusted);   // (2) hostname check
 }
 ```
 In JVM process `-Djdk.tls.namedGroups="secp256r1,secp384r1,ffdhe2048,ffdhe3072"` is set (fips)

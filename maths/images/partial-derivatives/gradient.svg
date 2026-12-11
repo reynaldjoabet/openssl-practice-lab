@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" font-family="Helvetica, Arial, sans-serif" role="img"><title>Contour map of the dome with gradient arrows pointing uphill, at right angles to the contours</title>
+<rect width="760" height="380" fill="#ffffff"/>
+<circle cx="190" cy="205" r="156.0" fill="#eff6ff" stroke="#3b82f6"/>
+<circle cx="190" cy="205" r="135.1" fill="#dbeafe" stroke="#3b82f6"/>
+<circle cx="190" cy="205" r="110.3" fill="#bfdbfe" stroke="#3b82f6"/>
+<circle cx="190" cy="205" r="78.0" fill="#93c5fd" stroke="#3b82f6"/>
+<text x="190.0" y="356.0" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">0</text>
+<text x="190.0" y="335.1" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">1</text>
+<text x="190.0" y="310.3" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">2</text>
+<text x="190.0" y="278.0" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">3</text>
+<circle cx="190" cy="205" r="3.5" fill="#1f2937"/><text x="190.0" y="196.0" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">top: 4</text>
+<line x1="240.4" y1="184.1" x2="235.6" y2="186.1" stroke="#b91c1c" stroke-width="2"/><polygon points="228.3,189.1 234.1,182.5 237.1,189.7" fill="#b91c1c"/>
+<line x1="210.9" y1="154.6" x2="208.9" y2="159.4" stroke="#b91c1c" stroke-width="2"/><polygon points="205.9,166.7 205.3,157.9 212.5,160.9" fill="#b91c1c"/>
+<line x1="169.1" y1="154.6" x2="171.1" y2="159.4" stroke="#b91c1c" stroke-width="2"/><polygon points="174.1,166.7 167.5,160.9 174.7,157.9" fill="#b91c1c"/>
+<line x1="139.6" y1="184.1" x2="144.4" y2="186.1" stroke="#b91c1c" stroke-width="2"/><polygon points="151.7,189.1 142.9,189.7 145.9,182.5" fill="#b91c1c"/>
+<line x1="139.6" y1="225.9" x2="144.4" y2="223.9" stroke="#b91c1c" stroke-width="2"/><polygon points="151.7,220.9 145.9,227.5 142.9,220.3" fill="#b91c1c"/>
+<line x1="169.1" y1="255.4" x2="171.1" y2="250.6" stroke="#b91c1c" stroke-width="2"/><polygon points="174.1,243.3 174.7,252.1 167.5,249.1" fill="#b91c1c"/>
+<line x1="210.9" y1="255.4" x2="208.9" y2="250.6" stroke="#b91c1c" stroke-width="2"/><polygon points="205.9,243.3 212.5,249.1 205.3,252.1" fill="#b91c1c"/>
+<line x1="240.4" y1="225.9" x2="235.6" y2="223.9" stroke="#b91c1c" stroke-width="2"/><polygon points="228.3,220.9 237.1,220.3 234.1,227.5" fill="#b91c1c"/>
+<line x1="276.5" y1="169.2" x2="264.0" y2="174.3" stroke="#b91c1c" stroke-width="2"/><polygon points="255.7,177.8 262.3,170.2 265.8,178.5" fill="#b91c1c"/>
+<line x1="225.8" y1="118.5" x2="220.7" y2="131.0" stroke="#b91c1c" stroke-width="2"/><polygon points="217.2,139.3 216.5,129.2 224.8,132.7" fill="#b91c1c"/>
+<line x1="154.2" y1="118.5" x2="159.3" y2="131.0" stroke="#b91c1c" stroke-width="2"/><polygon points="162.8,139.3 155.2,132.7 163.5,129.2" fill="#b91c1c"/>
+<line x1="103.5" y1="169.2" x2="116.0" y2="174.3" stroke="#b91c1c" stroke-width="2"/><polygon points="124.3,177.8 114.2,178.5 117.7,170.2" fill="#b91c1c"/>
+<line x1="103.5" y1="240.8" x2="116.0" y2="235.7" stroke="#b91c1c" stroke-width="2"/><polygon points="124.3,232.2 117.7,239.8 114.2,231.5" fill="#b91c1c"/>
+<line x1="154.2" y1="291.5" x2="159.3" y2="279.0" stroke="#b91c1c" stroke-width="2"/><polygon points="162.8,270.7 163.5,280.8 155.2,277.3" fill="#b91c1c"/>
+<line x1="225.8" y1="291.5" x2="220.7" y2="279.0" stroke="#b91c1c" stroke-width="2"/><polygon points="217.2,270.7 224.8,277.3 216.5,280.8" fill="#b91c1c"/>
+<line x1="276.5" y1="240.8" x2="264.0" y2="235.7" stroke="#b91c1c" stroke-width="2"/><polygon points="255.7,232.2 265.8,231.5 262.3,239.8" fill="#b91c1c"/>
+<line x1="316.1" y1="152.8" x2="294.2" y2="161.9" stroke="#b91c1c" stroke-width="2"/><polygon points="285.8,165.3 292.4,157.7 295.9,166.0" fill="#b91c1c"/>
+<line x1="242.2" y1="78.9" x2="233.1" y2="100.8" stroke="#b91c1c" stroke-width="2"/><polygon points="229.7,109.2 229.0,99.1 237.3,102.6" fill="#b91c1c"/>
+<line x1="137.8" y1="78.9" x2="146.9" y2="100.8" stroke="#b91c1c" stroke-width="2"/><polygon points="150.3,109.2 142.7,102.6 151.0,99.1" fill="#b91c1c"/>
+<line x1="63.9" y1="152.8" x2="85.8" y2="161.9" stroke="#b91c1c" stroke-width="2"/><polygon points="94.2,165.3 84.1,166.0 87.6,157.7" fill="#b91c1c"/>
+<line x1="63.9" y1="257.2" x2="85.8" y2="248.1" stroke="#b91c1c" stroke-width="2"/><polygon points="94.2,244.7 87.6,252.3 84.1,244.0" fill="#b91c1c"/>
+<line x1="137.8" y1="331.1" x2="146.9" y2="309.2" stroke="#b91c1c" stroke-width="2"/><polygon points="150.3,300.8 151.0,310.9 142.7,307.4" fill="#b91c1c"/>
+<line x1="242.2" y1="331.1" x2="233.1" y2="309.2" stroke="#b91c1c" stroke-width="2"/><polygon points="229.7,300.8 237.3,307.4 229.0,310.9" fill="#b91c1c"/>
+<line x1="316.1" y1="257.2" x2="294.2" y2="248.1" stroke="#b91c1c" stroke-width="2"/><polygon points="285.8,244.7 295.9,244.0 292.4,252.3" fill="#b91c1c"/>
+<path d="M695.5,222.2 A300,300 0 0 0 455.2,120.4" fill="none" stroke="#3b82f6" stroke-width="3"/>
+<line x1="592.5" y1="146.2" x2="552.9" y2="234.7" stroke="#b91c1c" stroke-width="3.5"/><polygon points="547.6,246.6 547.0,232.1 558.9,237.4" fill="#b91c1c"/>
+<line x1="592.5" y1="146.2" x2="672.9" y2="182.1" stroke="#047857" stroke-width="3"/><polygon points="683.8,187.0 670.4,187.6 675.3,176.6" fill="#047857"/>
+<path d="M586.0,160.8 l14.6,6.5 l6.5,-14.6" fill="none" stroke="#1f2937" stroke-width="1.5"/><circle cx="592.5" cy="146.2" r="5" fill="#1f2937"/>
+<text x="541.6" y="268.6" font-size="15" fill="#b91c1c" text-anchor="middle" font-weight="bold">∇f: straight uphill</text>
+<text x="652.5" y="124.2" font-size="15" fill="#047857" text-anchor="middle" font-weight="bold">along the contour: level</text>
+<text x="190.0" y="28.0" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="bold">The dome from above</text>
+<text x="580.0" y="28.0" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="bold">Always at right angles</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 295" width="740" height="295" font-family="Helvetica, Arial, sans-serif" role="img"><title>A u by v rectangle that grows by a strip on the right, a strip on top and a tiny corner</title>
+<rect width="740" height="295" fill="#ffffff"/>
+<rect x="150.0" y="76.0" width="320.0" height="184.0" fill="#bfdbfe" fill-opacity="1" stroke="#3b82f6"/>
+<rect x="470.0" y="76.0" width="40.0" height="184.0" fill="#fecaca" fill-opacity="1" stroke="#b91c1c"/>
+<rect x="150.0" y="44.0" width="320.0" height="32.0" fill="#d1fae5" fill-opacity="1" stroke="#047857"/>
+<rect x="470.0" y="44.0" width="40.0" height="32.0" fill="#fde68a" fill-opacity="1" stroke="#b45309"/>
+<text x="310.0" y="172.0" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">u · v</text>
+<text x="310.0" y="65.6" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="normal">u · Δv</text>
+<text x="520.0" y="172.0" font-size="15" fill="#1f2937" text-anchor="start" font-weight="normal">Δu · v</text>
+<text x="520.0" y="64.0" font-size="15" fill="#1f2937" text-anchor="start" font-weight="normal">Δu · Δv: tiny, ignore it</text>
+<text x="310.0" y="280.0" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="normal">u</text>
+<text x="490.0" y="280.0" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="normal">Δu</text>
+<text x="136.0" y="172.0" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="normal">v</text>
+<text x="132.0" y="64.0" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="normal">Δv</text>
+</svg>

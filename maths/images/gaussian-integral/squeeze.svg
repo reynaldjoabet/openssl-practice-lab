@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350" font-family="Helvetica, Arial, sans-serif" role="img"><title>A disc of radius R inside a square of side 2R inside a disc of radius R root 2</title>
+<rect width="760" height="350" fill="#ffffff"/>
+<circle cx="200" cy="175" r="134.35028842544403" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+<rect x="105" y="80" width="190" height="190" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2.5"/>
+<circle cx="200" cy="175" r="95" fill="#93c5fd" stroke="#3b82f6" stroke-width="2"/>
+<line x1="200" y1="175" x2="295" y2="175" stroke="#1f2937" stroke-width="1.5"/>
+<text x="247.5" y="167.0" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="bold">R</text>
+<line x1="200" y1="175" x2="105" y2="80" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="146.5" y="149.5" font-size="16" fill="#1f2937" text-anchor="end" font-weight="bold">R√2</text>
+<rect x="430" y="79" width="22" height="22" fill="#93c5fd" stroke="#3b82f6"/>
+<text x="464.0" y="95.0" font-size="15" fill="#1f2937" text-anchor="start" font-weight="bold">inner disc, radius R</text>
+<text x="464.0" y="117.0" font-size="15" fill="#1f2937" text-anchor="start" font-weight="normal">π(1 − e^(−R²))</text>
+<rect x="430" y="149" width="22" height="22" fill="#bfdbfe" stroke="#3b82f6"/>
+<text x="464.0" y="165.0" font-size="15" fill="#1f2937" text-anchor="start" font-weight="bold">square, side 2R</text>
+<text x="464.0" y="187.0" font-size="15" fill="#1f2937" text-anchor="start" font-weight="normal">(∫ from −R to R)²</text>
+<rect x="430" y="219" width="22" height="22" fill="#eff6ff" stroke="#3b82f6"/>
+<text x="464.0" y="235.0" font-size="15" fill="#1f2937" text-anchor="start" font-weight="bold">outer disc, radius R√2</text>
+<text x="464.0" y="257.0" font-size="15" fill="#1f2937" text-anchor="start" font-weight="normal">π(1 − e^(−2R²))</text>
+</svg>

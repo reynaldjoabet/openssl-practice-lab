@@ -164,6 +164,9 @@ $$I^2 = \int_0^\infty e^{-r^2/2}\;2\pi r\,dr = 2\pi\Bigl[-e^{-r^2/2}\Bigr]_0^\in
 So $I = \sqrt{2\pi}$, and dividing by it makes the area $1$. The ring brought in an extra factor $r$, which is
 exactly what substitution needed and what was missing in one dimension.
 
+The full story, with pictures, a proof that the infinite limits are safe, and what follows from it, is in
+[gaussian-integral.md](gaussian-integral.md).
+
 ## Summary
 
 | Idea | In short |

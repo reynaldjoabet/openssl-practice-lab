@@ -11,6 +11,295 @@ $$\int_a^b f(x)\,dx \;=\; \lim_{n\to\infty} \sum_{i=1}^{n} f(x_i)\,\Delta x$$
 The rest of these notes build that line up one piece at a time, using one example throughout: the area
 under $f(x) = x^2$ from $0$ to $3$. The exact answer turns out to be $9$.
 
+## The big picture: chop, multiply, add
+
+Area is the easiest case to draw, but it is only one case. Every integral does the same three things:
+
+1. **Chop** the thing you're measuring into small pieces.
+2. **Multiply** for each piece: *value × size of the piece*.
+3. **Add** all the pieces up.
+
+Then make the pieces smaller and smaller, and the sum settles on the exact answer. Here are three integrals doing
+exactly that, side by side:
+
+![Animation of three integrals side by side: area under a curve, volume under a roof, and distance from speed. Each is chopped into pieces, the pieces rise to their value, each piece is added into a bar at the bottom one at a time, then the pieces shrink and the bar settles on the exact value, marked in black.](images/integrals/chop-multiply-add.svg)
+
+| | Area under a curve | Volume under a roof | Distance from speed |
+|---|---|---|---|
+| chop into | thin widths $dx$ | small floor tiles $dA$ | short times $dt$ |
+| value × size | height × width | height × tile area | speed × time |
+| each piece is | a thin rectangle (area) | a column (volume) | a short distance |
+| coarse sum | 11.375 | 3.630 | 10.75 m |
+| thinner pieces | 9.455 | 3.430 | 10.67 m |
+| exact | $9$ | $\frac{10}{3}$ | $\frac{32}{3} \approx 10.67$ m |
+
+The integral sign is the same in all three. Only the meaning of "value" and "size" changes. The pieces are areas
+only when the value is a height and the size is a width.
+
+![The same three integrals as a still picture: the pieces at full height and the bars filled.](images/integrals/chop-multiply-add-still.svg)
+
+Two details will matter later. The integral is the **limit** of these sums, which is why it can be exact
+(section 4). And values below zero count as negative (section 7).
+
+## What changes and what stays fixed
+
+Every piece has two numbers, and they behave differently:
+
+```
+    f(x)  ×  dx
+     |        |
+     |        +--  SIZE: the same for every piece. It shrinks only when we chop finer.
+     |
+     +-----------  VALUE: one number per piece. It changes from piece to piece.
+```
+
+Watch a highlighted piece walk across five different integrals. The **red** readout (the value) changes at
+every step. The **green** readout (the size) never does:
+
+![Animation of five integrals: area under x squared, volume under a roof, mass of a layer with changing density, distance from speed, and probability from a bell curve. A red piece steps across each one. The red value readout (height, density, speed) changes at every step; the green size readout (width, tile area, box volume, time step) stays the same.](images/integrals/what-changes.svg)
+
+| | value (height, density, speed) | size ($dx$, $dA$, $dV$, $dt$) |
+|---|---|---|
+| from one piece to the next | **changes**: it follows the curve | **same** for every piece |
+| inside one piece | **frozen**: one number, measured at one point | the width of that piece |
+| as we chop finer | still follows the curve | **shrinks** toward 0 |
+| example: $x^2$ on $[0, 3]$, 8 pieces | 0.04, 0.32, 0.88, … , 7.91 | 0.375 every time |
+| example: bell curve on $[-3, 3]$ | 0.399 at the centre, 0.004 at $x = 3$ | 0.75 every time |
+
+![Still version: the fifth piece highlighted in each of the five integrals, with its value and size.](images/integrals/what-changes-still.svg)
+
+### dx is a width, not a rate
+
+The "d" means "a tiny change in". On its own and as a ratio, it means two different things:
+
+- **$dx$** is a tiny change in $x$: how far you step along the axis. It is a **width**, a length on the x-axis.
+- **$\frac{dy}{dx}$** is a **rate of change**: how much $y$ changes per step in $x$. That is the derivative, a
+  ratio of two tiny changes (see [derivatives.md](derivatives.md)).
+
+In $\int f(x)\,dx$, the rate, if there is one, is $f(x)$, and $dx$ is the step. For distance from speed:
+
+| | in $\int v(t)\,dt$ | what it is |
+|---|---|---|
+| $v(t)$ | speed, in m/s | the **rate**: how fast the distance changes |
+| $dt$ | a short time, in s | the **step**: how long each piece lasts |
+| $v(t)\,dt$ | m/s × s = m | the distance covered in that piece |
+
+With equal pieces, $dx$ is the length of the interval divided by the number of pieces. For $[0, 3]$ cut into 3
+pieces, $dx = (3 - 0)/3 = 1$:
+
+```
+x:  0         1         2         3
+    |---------|---------|---------|
+      dx = 1    dx = 1    dx = 1
+```
+
+**Equal widths are a convenience, not a rule.** You could cut $[0, 3]$ into widths $1$, $0.5$ and $1.5$. Using the
+start of each piece (heights $0$, $1$, $2.25$) gives $0 \cdot 1 + 1 \cdot 0.5 + 2.25 \cdot 1.5 = 3.875$, a valid
+if rough sum. The only requirement is that in the limit the **widest** piece shrinks to $0$. Then every way of
+chopping gives the same answer, $9$. The precise definition (section 9) writes $\Delta x_i$ for this, a separate
+width for each piece. Numerical software uses it: thin pieces where the curve changes quickly, wide ones where
+it is nearly flat.
+
+### x and dx are different things
+
+They are related, but they have different jobs:
+
+- **$x$ is a position**: *where* you are on the axis. It is $0$, $1.5$, $2.73$, any point in $[0, 3]$.
+- **$dx$ is a distance**: *how wide* one piece is. It is a small step, like $0.1$ or $0.01$.
+
+In the sum, $x$ moves from piece to piece and $dx$ stays the same. With $dx = 0.5$ on $[0, 3]$:
+
+```
+x:   0    0.5    1    1.5    2    2.5    3
+     |-----|-----|-----|-----|-----|-----|
+      <--->
+       dx = 0.5 (the same for every piece)
+```
+
+Watch the red pin (the position $x$) jump from piece to piece while the green bracket (the width $dx$) stays the
+same:
+
+![Animation: x squared on 0 to 3 with dx = 0.5. A red pin marks the position x, which jumps 0, 0.5, 1, 1.5, 2, 2.5 from piece to piece, and the height x squared changes with it. A green bracket marks the width dx = 0.5, the same for every piece. The six height times width values add up to 6.875; the exact integral is 9.](images/integrals/x-and-dx.svg)
+
+| piece | starts at $x =$ | height $x^2$ | width $dx$ | height × width |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0.5 | 0 |
+| 2 | 0.5 | 0.25 | 0.5 | 0.125 |
+| 3 | 1 | 1 | 0.5 | 0.5 |
+| 4 | 1.5 | 2.25 | 0.5 | 1.125 |
+| 5 | 2 | 4 | 0.5 | 2 |
+| 6 | 2.5 | 6.25 | 0.5 | 3.125 |
+| | **changes** | **changes** (it depends on $x$) | **fixed** | sum $= 6.875$ |
+
+![Still version: all six rectangles, with x taking six values and dx one value.](images/integrals/x-and-dx-still.svg)
+
+So in $\int_0^3 x^2\,dx$, each part has its own job:
+
+| symbol | what it is | its job |
+|---|---|---|
+| $0$ and $3$ | where $x$ starts and stops | the limits |
+| $x$ | a position, running from $0$ to $3$ | says **where** to measure the height |
+| $x^2$ | the height at that position | the **value** of the piece |
+| $dx$ | the width of a piece | the **size** of the piece |
+
+An everyday picture is a street of houses. $x$ is the **house number**: *which* house. $dx$ is the **width of a
+lot**: *how much frontage* each house has. Every house has a different number but the same lot width.
+
+Two common mix-ups:
+
+- **$dx$ is not "$d$ times $x$".** It is one symbol, read "a tiny change in $x$". With $dx = 0.01$ you get the same
+  step whether you are at $x = 0.2$ or $x = 2.9$.
+- **They share units, but not meaning.** If $x$ is in metres, $dx$ is also in metres. $x$ is a location ("2.5 m from
+  the start"); $dx$ is a length ("0.01 m wide"), the way a position on a ruler differs from the length of one mark.
+
+### x moves; f(x) follows
+
+Both $x$ and $f(x)$ change as you go along, but in different ways:
+
+- **$x$ moves on its own.** It is the one you sweep along the axis, step by step: $0$, $0.5$, $1$, …, $3$. You
+  choose where it goes.
+- **$f(x)$ moves because $x$ moves.** It isn't swept separately. At each position you *compute* it from $x$.
+  Change $x$ and $f(x)$ follows.
+
+```
+you step x:      0    0.5    1    1.5    2    2.5    3
+                 |     |     |     |     |     |     |
+                 v     v     v     v     v     v     v
+f(x) = x²:       0    0.25   1    2.25   4    6.25   9
+```
+
+![Animation: a red dot steps along the x-axis through 0, 0.5, 1, 1.5, 2, 2.5 and 3. At each position x is squared, and a blue dot on the vertical axis shows f(x) = 0, 0.25, 1, 2.25, 4, 6.25, 9. x is chosen; f(x) only follows.](images/integrals/x-drives-fx.svg)
+
+So "$x$ moves" means $x$ is the **input you sweep**, and $f(x)$ is the **output** that comes along with it. That
+is also why the width belongs to $x$: $dx$ is a step *in $x$*. You chop the x-axis, not the heights.
+
+**Why the letter matters: formulas with two letters.** With only $x$ around it seems obvious. Take $a \cdot x^2$,
+which has two letters. The $d$-letter says which one to sweep; every other letter is held fixed, as a plain
+number:
+
+| integral | sweeps $0 \to 3$ | held fixed | answer |
+|---|---|---|---|
+| $\int_0^3 a x^2\,dx$ | $x$ | $a$ | $9a$ |
+| $\int_0^3 a x^2\,da$ | $a$ | $x$ | $4.5\,x^2$ |
+
+Same formula, same limits, different answers. Below, $a = 1$ on the left and $x = 2$ on the right. Sweeping $x$
+fills the area under the curve $x^2$; sweeping $a$ fills the area under the straight line $4a$:
+
+![Animation: the formula a times x squared integrated from 0 to 3 two ways. With dx, a = 1 is fixed and a red dot sweeps x, filling the area under x squared, which is 9. With da, x = 2 is fixed and a red dot sweeps a, filling the area under the line 4a, which is 18.](images/integrals/which-letter.svg)
+
+The same thing happens with physical quantities. Distance $= \int v\,dt$ sweeps through **time**. If the speed
+also depends on, say, the slope of the road $s$, then $\int v(t, s)\,dt$ holds $s$ fixed and adds up over time.
+And it is exactly what happens in the inner integral of a double integral: in $\int\!\!\int (x + y)\,dy\,dx$,
+the inner $\int (x + y)\,dy$ sweeps $y$ while $x$ stands still (see section 2 of
+[order-of-integration.md](order-of-integration.md)).
+
+![Still version: x = 2 gives f(x) = 4.](images/integrals/x-drives-fx-still.svg)
+
+![Still version: sweeping x gives area 9, sweeping a gives area 18.](images/integrals/which-letter-still.svg)
+
+### "But the height doesn't seem to change"
+
+There are two reasons it can look fixed.
+
+1. **The symbol looks like one thing.** $f(x)$ is written once, but $x$ runs over the whole interval, so
+   $f(x)$ stands for a different height at every $x$. For $x^2$ on $[0, 3]$ it goes from $0$ to $9$. The
+   formula $\int_0^3 x^2\,dx$ says "use the right height at each place", not "use one height".
+2. **Inside one piece we freeze it on purpose.** A rectangle has a flat top. That is the approximation: within
+   one piece we pretend the height is constant, so the piece is easy to compute (height × width). The height
+   changes *between* pieces, not *inside* one.
+
+So the height is fixed only inside a single piece, and only because we chose to treat it that way. Across the
+whole integral it changes all the time.
+
+### Worked example: $x^2$ on $[0, 3]$ with $dx = 1$
+
+A tempting guess is $0 \cdot dx + 1 \cdot dx + 4 \cdot dx + 9 \cdot dx$: the heights at $x = 0, 1, 2, 3$, each
+times $dx$. That has one term too many. Four points have only **three gaps** between them, so $[0, 3]$ cut at
+$dx = 1$ gives **three pieces**: $[0, 1]$, $[1, 2]$ and $[2, 3]$.
+
+![Animation: x squared on 0 to 3. Four points x = 0, 1, 2, 3 make three pieces. Piece 2 has height 1 at its start and 4 at its end, and a rectangle can use only one of them. Rule A, the start of each piece, gives 0 + 1 + 4 = 5. Rule B, the end of each piece, gives 1 + 4 + 9 = 14. Using all four heights needs a fourth piece on 3 to 4, outside the interval. The exact area 9 lies between.](images/integrals/three-pieces.svg)
+
+Each piece needs **one** height, but the curve rises inside it. Piece 2 runs from $x = 1$ to $x = 2$. At its
+start the height is $1^2 = 1$; at its end it is $2^2 = 4$. A rectangle has a flat top, so we must pick one. The
+choice has to be made the same way for every piece:
+
+| piece | runs from | height at its **start** | height at its **end** |
+|---|---|---|---|
+| 1 | $x = 0$ to $x = 1$ | $0^2 = 0$ | $1^2 = 1$ |
+| 2 | $x = 1$ to $x = 2$ | $1^2 = 1$ | $2^2 = 4$ |
+| 3 | $x = 2$ to $x = 3$ | $2^2 = 4$ | $3^2 = 9$ |
+| total (each × width 1) | | $0 + 1 + 4 = 5$ | $1 + 4 + 9 = 14$ |
+
+- **Rule A, use the start of each piece:** the total is $5$. The point $x = 3$ is never used, because it is the
+  start of no piece (nothing starts at the right end).
+- **Rule B, use the end of each piece:** the total is $14$. The point $x = 0$ is never used, because it is the
+  end of no piece.
+- **Using all four heights** ($0 + 1 + 4 + 9 = 14$) would need four pieces of width 1, which cover $[0, 4]$, not
+  $[0, 3]$.
+
+The exact area is $9$. Rule A is too low, because the curve rises inside each piece and the start is its lowest
+point. Rule B is too high, because the end is its highest point. (Textbooks call these the **left sum** and the
+**right sum**, because the start of a piece is its left end.)
+
+Both are poor here because with $dx = 1$ the pieces are so wide that the height changes a lot inside each one:
+in piece 3 it goes from $4$ to $9$, so "start" and "end" disagree by $5$. A thinner piece leaves the curve less
+room to change, so the start and end heights get closer, and so do the two sums. Make $dx$ smaller and both close
+in on $9$ from both sides:
+
+![Animation: x squared on 0 to 3 with dx = 1, 0.5, 0.1 and 0.01. Rule A (start of each piece) gives 5, 6.875, 8.555, 8.955; Rule B (end of each piece) gives 14, 11.375, 9.455, 9.045. On a number line below, the two markers close in on 9 from both sides.](images/integrals/thinner-pieces.svg)
+
+| $dx$ | pieces | Rule A: start (left sum) | Rule B: end (right sum) |
+|---|---|---|---|
+| 1 | 3 | 5 | 14 |
+| 0.5 | 6 | 6.875 | 11.375 |
+| 0.1 | 30 | 8.555 | 9.455 |
+| 0.01 | 300 | 8.955 | 9.045 |
+| $\to 0$ | $\to \infty$ | $\to 9$ | $\to 9$ |
+
+With $dx = 0.01$ the sum uses the heights at $x = 0, 0.01, 0.02, \dots, 2.99$, not only at whole numbers:
+$0^2 \cdot 0.01 + 0.01^2 \cdot 0.01 + \dots + 2.99^2 \cdot 0.01 \approx 8.955$. The integral is what this
+settles on as $dx \to 0$: exactly $9$.
+
+![Still version: the rectangles for both rules outlined over the exact area 9.](images/integrals/three-pieces-still.svg)
+
+### Why freezing the height is allowed
+
+Freezing the height ignores a small sliver between the flat top and the curve. Below, one piece of $x^2$ starts at
+$x = 1.5$ and gets thinner. On the right it is stretched back to the same width so you can compare shapes. As
+the piece gets thinner, the curve has less room to rise, the top becomes almost flat, and the red sliver (the
+part we ignore) almost disappears:
+
+![Animation: one strip of x squared starting at x = 1.5, with width 1, 0.5, 0.2 and 0.05. On the right, the same strip zoomed to a fixed width: its top flattens and the red sliver between the flat top and the curve shrinks from about 45 percent to about 3 percent of the piece.](images/integrals/inside-one-piece.svg)
+
+| width $dx$ | height at left edge | height at right edge | height changes by | red sliver (share of the piece) |
+|---|---|---|---|---|
+| 1 | 2.25 | 6.25 | 178% | 44.9% |
+| 0.5 | 2.25 | 4 | 78% | 27.0% |
+| 0.2 | 2.25 | 2.89 | 28% | 12.2% |
+| 0.05 | 2.25 | 2.4025 | 7% | 3.3% |
+
+![Still version: the strip at width 0.5, with a flat top at 2.25 and a right edge at 4.](images/integrals/inside-one-piece-still.svg)
+
+Each sliver is roughly a triangle with width $dx$ and height about $f'(x)\,dx$, so its area is about
+$\tfrac12 f'(x)\,dx^2$. There are $(b-a)/dx$ pieces, so the total of all the slivers is about
+
+$$\tfrac12\,\big(f(b) - f(a)\big)\,dx \;\longrightarrow\; 0 \quad\text{as } dx \to 0.$$
+
+For $x^2$ on $[0, 3]$ (left edges, exact answer $9$) that predicts an error of $4.5\,dx$, and it matches:
+
+| pieces | $dx$ | sum | error | $4.5\,dx$ |
+|---|---|---|---|---|
+| 8 | 0.375 | 7.383 | 1.617 | 1.688 |
+| 20 | 0.15 | 8.336 | 0.664 | 0.675 |
+| 60 | 0.05 | 8.776 | 0.224 | 0.225 |
+| 300 | 0.01 | 8.955 | 0.045 | 0.045 |
+
+Every sliver gets smaller, and so does the total of all of them, even though there are more of them. In the
+limit the error is exactly $0$. That is why the integral is exact even though every piece was "wrong".
+
+One more detail: the pieces don't *have* to be the same size. Equal sizes are just convenient. The precise
+definition (section 9) allows any sizes, as long as the widest piece shrinks to 0.
+
 ## 1. One rectangle
 
 ![Left: the shaded area under x² from 0 to 3. Right: one thin rectangle of width Δx and height f(x).](images/integrals/slice.svg)
@@ -89,6 +378,49 @@ What we do is work out the sum for $n$ rectangles, then ask which number it appr
 number is the **limit**, and the integral is *defined* to be it. The integral is therefore exact, even
 though every sum on the way to it is only an estimate.
 
+**More pieces means thinner pieces.** With equal pieces, $dx = (\text{length of the interval}) \div
+(\text{number of pieces})$. On $[0, 3]$:
+
+| pieces $n$ | $dx = 3/n$ |
+|---|---|
+| 3 | 1 |
+| 30 | 0.1 |
+| 3 000 | 0.001 |
+| 3 000 000 | 0.000001 |
+| $\to \infty$ | $\to 0$ |
+
+Watch $n$ grow while $dx$ shrinks. The sum for $x^2$ on $[0, 3]$ climbs towards $9$, and both bars drain away:
+
+![Animation: x squared on 0 to 3 cut into 3, 6, 15, 30, 300 and 3000 pieces. dx = 3 divided by n shrinks from 1 to 0.001, the sum rises from 5 towards 9, and the bars for dx and for the error shrink to nothing. The last frame shows the exact area 9 as the limit.](images/integrals/dx-shrinks.svg)
+
+| $n$ | $dx$ | sum (start of each piece) | error $= 9 - \text{sum}$ |
+|---|---|---|---|
+| 3 | 1 | 5 | 4 |
+| 6 | 0.5 | 6.875 | 2.125 |
+| 15 | 0.2 | 8.12 | 0.88 |
+| 30 | 0.1 | 8.555 | 0.445 |
+| 300 | 0.01 | 8.95505 | 0.04495 |
+| 3 000 | 0.001 | 8.995501 | 0.004499 |
+| $\to \infty$ | $\to 0$ | $\to 9$ | $\to 0$ |
+
+![Still version: 30 pieces with dx = 0.1 and a sum of 8.555.](images/integrals/dx-shrinks-still.svg)
+
+So is $dx$ "almost zero" when there are infinitely many pieces? As a picture, yes. Precisely:
+
+- **There is no step where $n$ is $\infty$.** For any actual number of pieces, $dx$ is an ordinary positive
+  number like $0.001$, and the sum is an ordinary sum. The integral is the number those sums settle on. You never
+  reach infinitely many pieces or $dx = 0$; you only look at where the sums are heading.
+- **"Almost zero" is not a value.** Any positive number you could name, however tiny, could be made smaller.
+  There is no single "almost zero" $dx$, only the trend $dx \to 0$.
+- **In the finished formula, $dx$ is not a number.** In $\int_0^3 x^2\,dx$ it is a reminder of where the formula
+  came from ("height × width, added up") and it says which variable you step along: $x$. Everything else is
+  either computed from $x$ (like $x^2$) or held fixed (see "x moves; f(x) follows" above).
+
+Leibniz, who invented the $dx$ notation, did think of $dx$ as an "infinitely small" width. The picture is
+useful and is why the notation works so well. In the 1800s it was replaced by limits, because nobody could say
+exactly what an infinitely small number was. (In the 1960s, non-standard analysis made such numbers rigorous
+after all, but ordinary calculus uses limits.)
+
 ## 5. Taking the limit by hand
 
 For $x^2$ on $[0, 3]$ we can do this exactly. With $\Delta x = 3/n$ and $x_i = 3i/n$:
@@ -148,8 +480,30 @@ gives the **signed** area: the part above the axis minus the part below it.
 
 $$\int_0^{2\pi} \sin x\,dx = 2 + (-2) = 0$$
 
-If you want the total area with nothing cancelling, integrate the absolute value:
-$\int_0^{2\pi} |\sin x|\,dx = 4$.
+### Watch the total
+
+The animation adds up $\int_0^{2\pi} \sin x\,dx$ piece by piece and tracks the running total on a number line:
+
+![Animation. sin x from 0 to 2π is cut into 12 pieces. Pieces above the axis rise as blue rectangles and pieces below drop as red ones. A dot on a number line moves right for each blue piece, reaching +2, then left for each red piece, back to 0. Finally the red pieces flip up, turning yellow, and the dot runs on to 4.](images/integrals/signed-area-animated.svg)
+
+1. **Chop:** $[0, 2\pi]$ is cut into 12 strips.
+2. **Multiply:** each strip becomes a rectangle of height $\sin x$ × width. Where $\sin x$ is positive the rectangle
+   goes **up** (blue). Where it is negative, height × width is a negative number, and the rectangle hangs **down**
+   (red).
+3. **Add, with signs:** each piece is added to the total in turn. The six blue pieces push the dot right, up to
+   about $+2$. The six red pieces are negative numbers, so adding them pushes it **back left**, by the same amount,
+   to exactly $0$. Nothing about the shading is lost: the bar shows $+2$ and $-2$, and the integral reports their
+   sum.
+4. **Ignore the signs:** if you want the total shaded area instead, flip the red pieces up, which is what $|\sin x|$
+   does. Now every piece pushes right, and the total is $2 + 2 = 4$.
+
+So the integral isn't measuring "how much paint", it's measuring "how far the running total ends up". The two
+agree only when the curve never goes below the axis.
+
+**Why signed is the right choice.** If $f$ is a velocity, a negative value means moving backwards. The
+integral then gives your **net** change in position, and that has to subtract the backward parts. With
+$v(t) = \sin t$ over $[0, 2\pi]$ you go forward 2 m, come back 2 m, and end where you started: $\int v\,dt = 0$.
+The distance you actually walked is $\int |v|\,dt = 4$ m. Both are useful, and they answer different questions.
 
 ## 8. The shortcut: the fundamental theorem of calculus
 
@@ -179,6 +533,85 @@ For our example, $F(x) = \frac{x^3}{3}$, because its derivative is $x^2$:
 $$\int_0^3 x^2\,dx = \frac{3^3}{3} - \frac{0^3}{3} = 9 - 0 = 9$$
 
 That is the same $9$ as the limit in section 5, in one line.
+
+### Worked example: three intervals, two ways
+
+The formula has the same shape on any interval $[a, b]$. Only the start $a$, the end $b$, and therefore $dx$
+change:
+
+```
+dx  = (b − a) / n                   width of each piece
+x_k = a + k · dx                    where piece k starts (k = 0, 1, …, n − 1)
+```
+
+The first piece starts at $a$, each next one is $dx$ further along, and the last one starts at $b - dx$:
+
+$$\int_a^b x^2\,dx = \lim_{n \to \infty} \sum_{k=0}^{n-1} (a + k\,dx)^2\,dx, \qquad dx = \frac{b - a}{n}$$
+
+Here it is on $[0, 3]$, $[-2, 4]$ and $[2, 6]$ at once. A red pin starts at $a$ in each panel and steps along by
+$dx = 1$. Then $dx$ shrinks, and finally the shortcut gives the exact values:
+
+![Animation: x squared integrated over 0 to 3, minus 2 to 4 and 2 to 6, side by side. With dx = 1 a red pin starts at a and steps along, giving sums 5, 19 and 54. With dx = 0.5, 0.1 and 0.01 the sums close in on the exact values 9, 24 and 208/3, which the last frame works out with x cubed over 3.](images/integrals/three-intervals.svg)
+
+| | $[0, 3]$ | $[-2, 4]$ | $[2, 6]$ |
+|---|---|---|---|
+| $a$, $b$ | $0$, $3$ | $-2$, $4$ | $2$, $6$ |
+| length $b - a$ | $3$ | $6$ | $4$ |
+| $dx = (b - a)/n$ | $3/n$ | $6/n$ | $4/n$ |
+| $x_k = a + k\,dx$ | $0 + k \cdot 3/n$ | $-2 + k \cdot 6/n$ | $2 + k \cdot 4/n$ |
+| with $dx = 1$: $n =$ | $3$ | $6$ | $4$ |
+| positions $x$ | $0, 1, 2$ | $-2, -1, 0, 1, 2, 3$ | $2, 3, 4, 5$ |
+| heights $x^2$ | $0, 1, 4$ | $4, 1, 0, 1, 4, 9$ | $4, 9, 16, 25$ |
+| sum, $dx = 1$ | $5$ | $19$ | $54$ |
+| sum, $dx = 0.5$ | $6.875$ | $21.25$ | $61.5$ |
+| sum, $dx = 0.1$ | $8.555$ | $23.41$ | $67.74$ |
+| sum, $dx = 0.01$ | $8.955$ | $23.940$ | $69.173$ |
+| exact | $9$ | $24$ | $\frac{208}{3} \approx 69.33$ |
+
+![Still version: dx = 1 completed on all three intervals, with sums 5, 19 and 54.](images/integrals/three-intervals-still.svg)
+
+**Way 1: the shortcut.** $F(x) = \frac{x^3}{3}$, so $\int_a^b x^2\,dx = \frac{b^3}{3} - \frac{a^3}{3}$:
+
+$$\int_0^3 x^2\,dx = \Bigl[\tfrac{x^3}{3}\Bigr]_0^3 = \frac{27}{3} - \frac{0}{3} = 9$$
+
+$$\int_{-2}^4 x^2\,dx = \Bigl[\tfrac{x^3}{3}\Bigr]_{-2}^4 = \frac{64}{3} - \frac{-8}{3} = \frac{64}{3} + \frac{8}{3} = \frac{72}{3} = 24$$
+
+$$\int_2^6 x^2\,dx = \Bigl[\tfrac{x^3}{3}\Bigr]_2^6 = \frac{216}{3} - \frac{8}{3} = \frac{208}{3} \approx 69.33$$
+
+Watch the sign on $[-2, 4]$: $(-2)^3 = -8$, and subtracting a negative adds it. The part left of $0$ is still
+positive area, because $x^2$ is never negative there.
+
+**Way 2: the limit of the sums, no shortcut.** Write $L = b - a$, so $dx = L/n$. Expand the square,
+$(a + k\,dx)^2 = a^2 + 2a\,k\,dx + k^2\,dx^2$, and add each part using
+
+$$0 + 1 + \dots + (n-1) = \frac{n(n-1)}{2}, \qquad 0^2 + 1^2 + \dots + (n-1)^2 = \frac{(n-1)\,n\,(2n-1)}{6}$$
+
+That gives
+
+$$\text{sum} = a^2 L + a L^2 \Bigl(1 - \frac1n\Bigr) + \frac{L^3}{6}\Bigl(1 - \frac1n\Bigr)\Bigl(2 - \frac1n\Bigr)$$
+
+and as $n \to \infty$ the $\frac1n$ terms vanish:
+
+$$\int_a^b x^2\,dx = a^2 L + a L^2 + \frac{L^3}{3}$$
+
+| interval | $a$ | $L$ | $a^2 L$ | $a L^2$ | $L^3/3$ | total |
+|---|---|---|---|---|---|---|
+| $[0, 3]$ | $0$ | $3$ | $0$ | $0$ | $9$ | $9$ |
+| $[-2, 4]$ | $-2$ | $6$ | $24$ | $-72$ | $72$ | $24$ |
+| $[2, 6]$ | $2$ | $4$ | $16$ | $32$ | $\frac{64}{3}$ | $\frac{208}{3}$ |
+
+Both ways agree, as they must: the shortcut is a fast way of getting the limit. To see the $\frac1n$ terms at
+work, put $n = 6$ into the sum for $[-2, 4]$: $24 - 72 \cdot \frac56 + 36 \cdot \frac56 \cdot \frac{11}{6} =
+24 - 60 + 55 = 19$, the $dx = 1$ sum from the table.
+
+Three slips to watch for:
+
+- **Forgetting the "$a +$".** On $[2, 6]$ the positions are $2 + k\,dx$, not $k\,dx$. Leaving out the $2$ computes
+  $\int_0^4 x^2\,dx$ instead.
+- **Negative $x$, positive height.** On $[-2, 4]$, $x$ starts at $-2$ but $(-2)^2 = 4$. Only a negative *height*
+  makes negative area (section 7).
+- **The width depends only on the length.** $[0, 3]$ and $[5, 8]$ both have length $3$, so both get
+  $dx = 3/n$. Their positions and heights differ.
 
 ## 9. Going further: the precise definition
 

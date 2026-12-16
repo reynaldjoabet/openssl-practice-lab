@@ -9,6 +9,10 @@ and the idea stays the same. Only the little piece changes:
 | $\iint_R f(x,y)\,dA$ | a flat region $R$ | a tile $dA = dx\,dy$ | height × tile area |
 | $\iiint_V f(x,y,z)\,dV$ | a solid $V$ | a box $dV = dx\,dy\,dz$ | value × box volume |
 
+In every row the value (height, density) changes from piece to piece, and the size of the piece is the same for
+all of them. For animations of which one changes, and why freezing the height inside one piece still gives the
+exact answer, see [What changes and what stays fixed](integrals.md#what-changes-and-what-stays-fixed).
+
 The main example is a dome-shaped roof, $f(x,y) = 4 - x^2 - y^2$. It is $4$ high in the middle and slopes away in
 every direction.
 
@@ -35,6 +39,67 @@ $$\iint_R f(x,y)\,dA = \lim_{\text{tiles} \to 0} \sum_{i}\sum_{j} f(x_i, y_j)\,\
 
 As before, parts of the surface below the floor count as negative.
 
+### What is a tile?
+
+In a double integral, a **tile is a small rectangle on the floor**: the base of one column.
+
+Looking down on the region from above:
+
+```
+  y
+  ^
+  +----+----+----+----+
+  |    |    |    |    |
+  +----+----+----+----+
+  |    |####|    |    |   <- one tile: dx wide, dy deep
+  +----+----+----+----+      area dA = dx * dy
+  |    |    |    |    |
+  +----+----+----+----+--> x
+        <dx>
+```
+
+- **The tile** is a rectangle $dx$ wide and $dy$ deep. Its area is $dA = dx\,dy$.
+- **The column** stands on that tile and goes up to the surface, so its height is $f(x, y)$.
+- **The column's volume** is height × base area $= f(x, y)\,dA$.
+- **Add up all the columns** and you get $\iint f(x, y)\,dA$, the volume under the surface.
+
+Watch it tile by tile on the dome $4 - x^2 - y^2$ over the unit square, with a $4 \times 4$ grid. The green tile is
+the same size every time; the red column on it changes height:
+
+![Animation: a 4 by 4 grid of tiles on the unit square. One tile at a time lights up in green, seen from above and from the side, and a red column rises from it to the surface. Each tile has base area 0.0625; the height changes from tile to tile. The 16 column volumes add up to 3.34375, close to the exact 10/3.](images/multiple-integrals/tile-column.svg)
+
+| | the size of a piece | what stands on it | the piece |
+|---|---|---|---|
+| $\int f(x)\,dx$ | a segment, length $dx$ | a height $f(x)$ | a thin rectangle (area) |
+| $\iint f\,dA$ | a tile, area $dx\,dy$ | a height $f(x, y)$ | a column (volume) |
+| $\iiint \rho\,dV$ | a box, volume $dx\,dy\,dz$ | a density $\rho$ | a small mass |
+
+![Still version: all 16 columns standing on their tiles.](images/multiple-integrals/tile-column-still.svg)
+
+**Does a tile have to be a rectangle?** No. Rectangles are just the natural shape when you cut along $x$ and $y$.
+In polar coordinates you cut by radius and angle, so each tile is a curved slice of a ring with area
+$r\,dr\,d\theta$ (section 4 explains where the $r$ comes from). Any shape works, as long as the tiles cover the
+region without overlapping and all shrink to $0$.
+
+Here is a disk of radius 1 tiled both ways, at three sizes:
+
+![Animation: a disk of radius 1 tiled with squares on the left and with polar tiles on the right, at three sizes. Square tiles along the edge are cut by the circle (red), so the area is only bracketed, closing in on pi. Polar tiles fit the circle exactly; with the same dr and d theta, the outer highlighted tile is 3, 7 and then 15 times the inner one.](images/multiple-integrals/tile-shapes.svg)
+
+| square tiles ($dx = dy$) | fully inside | cut by the edge | area between | polar tiles | outer tile ÷ inner tile |
+|---|---|---|---|---|---|
+| 0.5 | 4 | 12 | 1 and 4 | 2 rings × 8 slices | 3 |
+| 0.25 | 32 | 28 | 2 and 3.75 | 4 rings × 16 slices | 7 |
+| 0.125 | 164 | 60 | 2.56 and 3.5 | 8 rings × 32 slices | 15 |
+
+- **Square tiles** don't fit a round edge. The ones the circle cuts through (red) stick out a little or miss a
+  little. As the tiles shrink, that edge strip gets thinner and the area closes in on $\pi \approx 3.142$. The
+  error goes to $0$, just like the sliver above each rectangle in one dimension.
+- **Polar tiles** fit a circle exactly, which is why round regions are easier in polar coordinates. But they are
+  not all the same size: with the same $dr$ and $d\theta$, a tile far from the centre is bigger than one near it.
+  That growth is the extra $r$ in $dA = r\,dr\,d\theta$.
+
+![Still version: the disk tiled with 0.25 squares and with 4 rings of 16 polar tiles.](images/multiple-integrals/tile-shapes-still.svg)
+
 ## 2. Working it out: one variable at a time
 
 Nobody adds up columns by hand. Slice the solid like a loaf of bread instead.
@@ -58,6 +123,9 @@ The inner $dy$ goes with the inner integral sign, and the outer $dx$ with the ou
 **Slicing the other way gives the same volume.** The loaf doesn't care which way you cut it. This is **Fubini's
 theorem**, and it holds for any continuous function on a rectangle. Section 8 shows what can go wrong
 without conditions.
+
+For why this works, how to rewrite the limits, and four worked cases, see
+[order-of-integration.md](order-of-integration.md).
 
 ## 3. Regions that aren't rectangles
 

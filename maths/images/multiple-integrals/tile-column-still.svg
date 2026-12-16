@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 460" width="780" height="460" font-family="Helvetica, Arial, sans-serif" role="img"><title>A 4 by 4 grid of tiles on the unit square. One tile at a time lights up in green, seen from above and from the side, and a red column rises from it to the surface 4 minus x squared minus y squared. Each tile has the same base area 0.0625; the height changes. The 16 column volumes add up to 3.34375, close to the exact 10/3.</title>
+<rect width="780" height="460" fill="#ffffff"/>
+<text x="390.0" y="26.0" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="bold">A tile on the floor, and the column standing on it</text>
+<text x="155.0" y="62.0" font-size="14" fill="#047857" text-anchor="middle" font-weight="bold">Looking down: the floor</text>
+<rect x="60.0" y="222.5" width="47.5" height="47.5" fill="#f0fdf4" stroke="#047857" stroke-width="1"/>
+<rect x="60.0" y="175.0" width="47.5" height="47.5" fill="#f0fdf4" stroke="#047857" stroke-width="1"/>
+<rect x="60.0" y="127.5" width="47.5" height="47.5" fill="#f0fdf4" stroke="#047857" stroke-width="1"/>
+<rect x="60.0" y="80.0" width="47.5" height="47.5" fill="#f0fdf4" stroke="#047857" stroke-width="1"/>
+<rect x="107.5" y="222.5" width="47.5" height="47.5" fill="#f0fdf4" stroke="#047857" stroke-width="1"/>
+<rect x="107.5" y="175.0" width="47.5" height="47.5" fill="#f0fdf4" stroke="#047857" stroke-width="1"/>
+<rect x="107.5" y="127.5" width="47.5" height="47.5" fill="#f0fdf4" stroke="#047857" stroke-width="1"/>
+<rect x="107.5" y="80.0" width="47.5" height="47.5" fill="#f0fdf4" stroke="#047857" stroke-width="1"/>
+<rect x="155.0" y="222.5" width="47.5" height="47.5" fill="#f0fdf4" stroke="#047857" stroke-width="1"/>
+<rect x="155.0" y="175.0" width="47.5" height="47.5" fill="#f0fdf4" stroke="#047857" stroke-width="1"/>
+<rect x="155.0" y="127.5" width="47.5" height="47.5" fill="#f0fdf4" stroke="#047857" stroke-width="1"/>
+<rect x="155.0" y="80.0" width="47.5" height="47.5" fill="#f0fdf4" stroke="#047857" stroke-width="1"/>
+<rect x="202.5" y="222.5" width="47.5" height="47.5" fill="#f0fdf4" stroke="#047857" stroke-width="1"/>
+<rect x="202.5" y="175.0" width="47.5" height="47.5" fill="#f0fdf4" stroke="#047857" stroke-width="1"/>
+<rect x="202.5" y="127.5" width="47.5" height="47.5" fill="#f0fdf4" stroke="#047857" stroke-width="1"/>
+<rect x="202.5" y="80.0" width="47.5" height="47.5" fill="#f0fdf4" stroke="#047857" stroke-width="1"/>
+<text x="52.0" y="275.0" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">0</text><text x="250.0" y="288.0" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">1</text><text x="52.0" y="88.0" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">1</text>
+<text x="264.0" y="275.0" font-size="14" fill="#1f2937" text-anchor="start" font-weight="normal">x</text><text x="60.0" y="72.0" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="normal">y</text>
+<text x="565.0" y="62.0" font-size="14" fill="#1d4ed8" text-anchor="middle" font-weight="bold">From the side: columns on the tiles</text>
+<polygon points="565.0,180.0 443.8,250.0 565.0,320.0 686.2,250.0" fill="#f0fdf4" stroke="#047857"/><polyline points="534.7,197.5 655.9,267.5" fill="none" stroke="#047857" stroke-width=".8"/><polyline points="595.3,197.5 474.1,267.5" fill="none" stroke="#047857" stroke-width=".8"/><polyline points="504.4,215.0 625.6,285.0" fill="none" stroke="#047857" stroke-width=".8"/><polyline points="625.6,215.0 504.4,285.0" fill="none" stroke="#047857" stroke-width=".8"/><polyline points="474.1,232.5 595.3,302.5" fill="none" stroke="#047857" stroke-width=".8"/><polyline points="655.9,232.5 534.7,302.5" fill="none" stroke="#047857" stroke-width=".8"/>
+<text x="433.8" y="268.0" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="normal">x</text>
+<text x="698.2" y="268.0" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="normal">y</text>
+
+
+<rect x="60.0" y="222.5" width="47.5" height="47.5" fill="#bfdbfe" fill-opacity=".8" stroke="#047857" stroke-width="1"/>
+
+<polygon points="534.7,197.5 565.0,215.0 565.0,127.7 534.7,110.2" fill="#60a5fa" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/><polygon points="595.3,197.5 565.0,215.0 565.0,127.7 595.3,110.2" fill="#93c5fd" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/><polygon points="565.0,92.7 534.7,110.2 565.0,127.7 595.3,110.2" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/>
+
+
+
+<rect x="107.5" y="222.5" width="47.5" height="47.5" fill="#bfdbfe" fill-opacity=".8" stroke="#047857" stroke-width="1"/>
+
+<polygon points="504.4,215.0 534.7,232.5 534.7,147.9 504.4,130.4" fill="#60a5fa" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/><polygon points="565.0,215.0 534.7,232.5 534.7,147.9 565.0,130.4" fill="#93c5fd" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/><polygon points="534.7,112.9 504.4,130.4 534.7,147.9 565.0,130.4" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/>
+
+
+
+<rect x="155.0" y="222.5" width="47.5" height="47.5" fill="#bfdbfe" fill-opacity=".8" stroke="#047857" stroke-width="1"/>
+
+<polygon points="474.1,232.5 504.4,250.0 504.4,170.9 474.1,153.4" fill="#60a5fa" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/><polygon points="534.7,232.5 504.4,250.0 504.4,170.9 534.7,153.4" fill="#93c5fd" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/><polygon points="504.4,135.9 474.1,153.4 504.4,170.9 534.7,153.4" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/>
+
+
+
+<rect x="202.5" y="222.5" width="47.5" height="47.5" fill="#bfdbfe" fill-opacity=".8" stroke="#047857" stroke-width="1"/>
+
+<polygon points="443.8,250.0 474.1,267.5 474.1,196.7 443.8,179.2" fill="#60a5fa" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/><polygon points="504.4,250.0 474.1,267.5 474.1,196.7 504.4,179.2" fill="#93c5fd" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/><polygon points="474.1,161.7 443.8,179.2 474.1,196.7 504.4,179.2" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/>
+
+
+
+<rect x="60.0" y="175.0" width="47.5" height="47.5" fill="#bfdbfe" fill-opacity=".8" stroke="#047857" stroke-width="1"/>
+
+<polygon points="565.0,215.0 595.3,232.5 595.3,147.9 565.0,130.4" fill="#60a5fa" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/><polygon points="625.6,215.0 595.3,232.5 595.3,147.9 625.6,130.4" fill="#93c5fd" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/><polygon points="595.3,112.9 565.0,130.4 595.3,147.9 625.6,130.4" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="0.8" stroke-linejoin="round"/>
+
+<rect x="107.5" y="175.0" width="47.5" height="47.5" fill="#047857" fill-opacity=".55" stroke="#047857" stroke-width="3"/><text x="131.2" y="203.8" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold">dA</text>
+<polygon points="565.0,215.0 534.7,232.5 565.0,250.0 595.3,232.5" fill="#047857" fill-opacity=".6" stroke="#047857" stroke-width="2.5"/>
+
+<polygon points="534.7,232.5 565.0,250.0 565.0,168.2 534.7,150.7" fill="#f87171" stroke="#b91c1c" stroke-width="1.5" stroke-linejoin="round"/><polygon points="595.3,232.5 565.0,250.0 565.0,168.2 595.3,150.7" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.5" stroke-linejoin="round"/><polygon points="565.0,133.2 534.7,150.7 565.0,168.2 595.3,150.7" fill="#fecaca" stroke="#b91c1c" stroke-width="1.5" stroke-linejoin="round"/>
+
+<text x="60.0" y="342.0" font-size="13.5" fill="#1f2937" text-anchor="start" font-weight="normal">tile 6 of 16:  x from 0.25 to 0.5,  y from 0.25 to 0.5</text><text x="60.0" y="366.0" font-size="13.5" fill="#047857" text-anchor="start" font-weight="bold">base:  dA = dx · dy = 0.25 × 0.25 = 0.0625   (same for every tile)</text><text x="60.0" y="390.0" font-size="13.5" fill="#b91c1c" text-anchor="start" font-weight="bold">height:  f(0.375, 0.375) = 3.719   (changes from tile to tile)</text><text x="60.0" y="414.0" font-size="13.5" fill="#1f2937" text-anchor="start" font-weight="bold">column volume = height × base = 3.719 × 0.0625 = 0.2324</text><text x="60.0" y="438.0" font-size="13.5" fill="#1d4ed8" text-anchor="start" font-weight="bold">total so far: 1.3867</text>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</svg>

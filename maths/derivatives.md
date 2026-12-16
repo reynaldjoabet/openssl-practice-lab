@@ -70,6 +70,11 @@ rising.
 change in $y$ divided by the tiny change in $x$ that caused it. $\frac{\Delta y}{\Delta x}$ is the same ratio
 before the limit.
 
+**$dx$ alone is not a rate.** $dx$ is a tiny change in $x$: how far you step along the axis, a width.
+$\frac{dy}{dx}$ is a rate of change: how much $y$ changes per step in $x$, a ratio of two tiny changes. In an
+integral, $dx$ appears alone, as the width of each piece (see
+[integrals.md](integrals.md#dx-is-a-width-not-a-rate)).
+
 ## 5. The rules
 
 Nobody takes limits every time. A few results cover most functions:

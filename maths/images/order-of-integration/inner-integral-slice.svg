@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="Helvetica, Arial, sans-serif" role="img"><title>The solid under z equals x plus y, cut at x equals 1.25; the cut face is a trapezoid whose top edge is 1.25 plus y</title>
+<rect width="760" height="330" fill="#ffffff"/>
+<polygon points="70.0,290.0 310.0,290.0 390.0,240.0 150.0,240.0" fill="none" stroke="#9ca3af" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polygon points="220.0,225.0 310.0,186.0 390.0,84.0 300.0,123.0" fill="none" stroke="#9ca3af" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polygon points="310.0,290.0 310.0,186.0 390.0,84.0 390.0,240.0" fill="none" stroke="#9ca3af" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polygon points="220.0,290.0 310.0,290.0 310.0,186.0 220.0,225.0" fill="none" stroke="#9ca3af" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polygon points="70.0,290.0 220.0,290.0 220.0,225.0 70.0,290.0" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="70.0,290.0 220.0,225.0 300.0,123.0 150.0,188.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="220.0,290.0 300.0,240.0 300.0,123.0 220.0,225.0" fill="#fecaca" stroke="#b91c1c" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="264.0" y="226.0" font-size="17" fill="#b91c1c" text-anchor="middle" font-weight="bold">A(1.25)</text>
+<text x="212.0" y="229.0" font-size="14" fill="#1f2937" text-anchor="end" font-weight="bold">1.25</text>
+<text x="292.0" y="119.0" font-size="14" fill="#1f2937" text-anchor="end" font-weight="bold">2.25</text>
+<text x="220.0" y="310.0" font-size="14" fill="#b91c1c" text-anchor="middle" font-weight="bold">x = 1.25</text>
+<text x="320.0" y="295.0" font-size="15" fill="#1f2937" text-anchor="start" font-weight="normal">x</text>
+<text x="400.0" y="245.0" font-size="15" fill="#1f2937" text-anchor="start" font-weight="normal">y</text>
+<text x="298.0" y="249.4" font-size="14" fill="#b91c1c" text-anchor="start" font-weight="normal">y: 0 → 1</text>
+<text x="60.0" y="304.0" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">0</text>
+<text x="250.0" y="30.0" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="bold">The solid z = x + y, cut at x = 1.25</text>
+<text x="505.0" y="110.0" font-size="15" fill="#1f2937" text-anchor="start" font-weight="bold">The red face is one slice.</text>
+<text x="505.0" y="140.0" font-size="15" fill="#1f2937" text-anchor="start" font-weight="normal">On it, x is 1.25 everywhere.</text>
+<text x="505.0" y="166.0" font-size="15" fill="#1f2937" text-anchor="start" font-weight="normal">Its top edge is z = 1.25 + y,</text>
+<text x="505.0" y="192.0" font-size="15" fill="#1f2937" text-anchor="start" font-weight="normal">which depends on y alone.</text>
+<text x="505.0" y="232.0" font-size="15" fill="#b91c1c" text-anchor="start" font-weight="bold">area = 1.25 + ½ = 1.75</text>
+<text x="505.0" y="262.0" font-size="14" fill="#1f2937" text-anchor="start" font-weight="normal">(a trapezoid: from 1.25 up to 2.25)</text>
+</svg>

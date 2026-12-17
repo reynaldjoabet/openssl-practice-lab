@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" font-family="Helvetica, Arial, sans-serif" role="img"><title>A bar from 0 to 1 filled by pieces of size one half, one quarter, one eighth and so on. Each piece covers half of the gap that is left. After n terms the total is 1 - 1/2^n, and the gap 1/2^n shrinks to 0, so the infinite sum is 1.</title>
+<rect width="760" height="280" fill="#ffffff"/>
+<text x="380.0" y="26.0" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="bold">½ + ¼ + ⅛ + … = 1: each step covers half of the gap that is left</text>
+<rect x="60" y="110" width="640" height="50" fill="#f3f4f6" stroke="#1f2937" stroke-width="1.5"/>
+<text x="60.0" y="182.0" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">0</text><text x="700.0" y="182.0" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">1</text>
+<rect x="60.00" y="110" width="320.00" height="50" fill="#60a5fa" stroke="#ffffff" stroke-width="1"/>
+
+<rect x="380.00" y="110" width="160.00" height="50" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+
+<rect x="540.00" y="110" width="80.00" height="50" fill="#60a5fa" stroke="#ffffff" stroke-width="1"/>
+
+<rect x="620.00" y="110" width="40.00" height="50" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<rect x="620.00" y="104" width="40.00" height="62" fill="none" stroke="#b91c1c" stroke-width="2.5"/><text x="640.0" y="96.0" font-size="14" fill="#b91c1c" text-anchor="middle" font-weight="bold">+ 1/16</text><text x="380.0" y="235.0" font-size="15" fill="#1d4ed8" text-anchor="middle" font-weight="bold">after 4 terms:  total = 1 − 1/16 = 0.9375</text><text x="380.0" y="262.0" font-size="14" fill="#b91c1c" text-anchor="middle" font-weight="bold">gap left: 1/16 = 0.0625</text>
+
+
+
+
+
+
+
+
+
+</svg>

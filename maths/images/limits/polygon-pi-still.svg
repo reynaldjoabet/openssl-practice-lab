@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" width="760" height="370" font-family="Helvetica, Arial, sans-serif" role="img"><title>A circle of radius 1 with regular polygons of 6, 12, 24, 48 and 96 sides inside it (blue) and outside it (red). Half the perimeters trap pi: 3 and 3.464 for 6 sides, closing to 3.14103 and 3.14271 for 96 sides. As the sides go to infinity both close in on pi.</title>
+<rect width="760" height="370" fill="#ffffff"/>
+<text x="380.0" y="26.0" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="bold">Archimedes: trap π between polygons inside and outside a circle</text>
+<circle cx="200" cy="205" r="140" fill="#f8fafc" stroke="#1f2937" stroke-width="2"/>
+
+<polygon points="162.49,65.00 97.51,102.51 60.00,167.49 60.00,242.51 97.51,307.49 162.49,345.00 237.51,345.00 302.49,307.49 340.00,242.51 340.00,167.49 302.49,102.51 237.51,65.00" fill="none" stroke="#b91c1c" stroke-width="2"/><polygon points="200.00,65.00 130.00,83.76 78.76,135.00 60.00,205.00 78.76,275.00 130.00,326.24 200.00,345.00 270.00,326.24 321.24,275.00 340.00,205.00 321.24,135.00 270.00,83.76" fill="#bfdbfe" fill-opacity=".6" stroke="#1d4ed8" stroke-width="2"/><text x="400.0" y="100.0" font-size="16" fill="#1f2937" text-anchor="start" font-weight="bold">12 sides</text><text x="400.0" y="135.0" font-size="14" fill="#1d4ed8" text-anchor="start" font-weight="bold">inside polygon:  half perimeter = 3.10583</text><text x="400.0" y="162.0" font-size="14" fill="#b91c1c" text-anchor="start" font-weight="bold">outside polygon: half perimeter = 3.21539</text><text x="400.0" y="200.0" font-size="15" fill="#1f2937" text-anchor="start" font-weight="bold">so  3.10583 &lt; π &lt; 3.21539</text><text x="400.0" y="226.0" font-size="13.5" fill="#9ca3af" text-anchor="start" font-weight="normal">gap: 0.10956</text>
+
+
+
+
+</svg>

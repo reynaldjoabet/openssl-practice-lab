@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" font-family="Helvetica, Arial, sans-serif" role="img"><title>The Koch snowflake built in steps from a triangle: each step adds a bump to every edge. The perimeter is 3 times (4/3)^n and grows without limit; the area approaches 8/5 of the original triangle.</title>
+<rect width="760" height="360" fill="#ffffff"/>
+<text x="380.0" y="26.0" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="bold">Koch snowflake: the edge grows forever, the area settles</text>
+
+
+<polygon points="316.91,272.50 290.93,272.50 277.94,295.00 264.95,272.50 238.97,272.50 225.98,295.00 238.97,317.50 212.99,317.50 200.00,340.00 187.01,317.50 161.03,317.50 174.02,295.00 161.03,272.50 135.05,272.50 122.06,295.00 109.07,272.50 83.09,272.50 96.08,250.00 83.09,227.50 109.07,227.50 122.06,205.00 109.07,182.50 83.09,182.50 96.08,160.00 83.09,137.50 109.07,137.50 122.06,115.00 135.05,137.50 161.03,137.50 174.02,115.00 161.03,92.50 187.01,92.50 200.00,70.00 212.99,92.50 238.97,92.50 225.98,115.00 238.97,137.50 264.95,137.50 277.94,115.00 290.93,137.50 316.91,137.50 303.92,160.00 316.91,182.50 290.93,182.50 277.94,205.00 290.93,227.50 316.91,227.50 303.92,250.00" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.6" stroke-linejoin="round"/><text x="400.0" y="100.0" font-size="16" fill="#1f2937" text-anchor="start" font-weight="bold">step 2:  48 edges</text><text x="400.0" y="140.0" font-size="14.5" fill="#b91c1c" text-anchor="start" font-weight="bold">perimeter = 3 × (4/3)^2 = 5.333</text><text x="400.0" y="175.0" font-size="14.5" fill="#1d4ed8" text-anchor="start" font-weight="bold">area = 1.4815 × the first triangle</text><text x="400.0" y="212.0" font-size="13" fill="#9ca3af" text-anchor="start" font-weight="normal">each step: every edge gets a bump</text>
+
+
+
+</svg>

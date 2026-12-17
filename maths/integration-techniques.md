@@ -98,6 +98,9 @@ Plot $u$ against $v$ as $x$ runs from $0$ to $1$. The curve cuts a rectangle in 
 
 So "by parts" means: **can't measure this piece? Measure the other piece and subtract it from the rectangle.**
 
+The full picture, with an animation, the corner rectangle that appears with limits, and more worked
+examples, is in [integration-by-parts.md](integration-by-parts.md).
+
 ### Choosing u
 
 Pick as $u$ whichever comes first in this list. The earlier ones improve when differentiated, and the later

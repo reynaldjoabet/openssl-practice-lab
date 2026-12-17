@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" width="780" height="340" font-family="Helvetica, Arial, sans-serif" role="img"><title>A rectangle u by v grows to (u + du) by (v + dv). The growth is a strip v du on the right, a strip u dv on top, and a tiny corner du dv. Dropping the tiny corner gives the product rule d(uv) = u dv + v du; adding it up gives [uv] = integral of u dv + integral of v du.</title>
+<rect width="780" height="340" fill="#ffffff"/>
+<text x="390.0" y="26.0" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="bold">Why it works: the product rule is a growing rectangle</text>
+<rect x="110" y="90" width="330" height="210" fill="#f3f4f6" stroke="#1f2937" stroke-width="2"/>
+<rect x="440" y="90" width="46" height="210" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+<rect x="110" y="56" width="330" height="34" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+<rect x="440" y="56" width="46" height="34" fill="#fecaca" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="275.0" y="200.0" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">uv</text>
+<text x="463.0" y="200.0" font-size="13" fill="#1d4ed8" text-anchor="middle" font-weight="bold">v du</text>
+<text x="275.0" y="78.0" font-size="13" fill="#b45309" text-anchor="middle" font-weight="bold">u dv</text>
+<text x="463.0" y="78.0" font-size="10.5" fill="#b91c1c" text-anchor="middle" font-weight="bold">du dv</text>
+<text x="275.0" y="320.0" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">u</text><text x="463.0" y="320.0" font-size="13" fill="#1d4ed8" text-anchor="middle" font-weight="bold">du</text>
+<text x="100.0" y="200.0" font-size="14" fill="#1f2937" text-anchor="end" font-weight="bold">v</text><text x="100.0" y="78.0" font-size="13" fill="#b45309" text-anchor="end" font-weight="bold">dv</text>
+<text x="530.0" y="90.0" font-size="14" fill="#1f2937" text-anchor="start" font-weight="bold">When u and v grow a little,</text>
+<text x="530.0" y="116.0" font-size="13.5" fill="#1f2937" text-anchor="start" font-weight="normal">the rectangle uv grows by</text>
+<text x="530.0" y="142.0" font-size="13.5" fill="#1f2937" text-anchor="start" font-weight="normal">two strips and a tiny corner:</text>
+<text x="530.0" y="168.0" font-size="14" fill="#1f2937" text-anchor="start" font-weight="bold">d(uv) = u dv + v du + du dv</text>
+<text x="530.0" y="194.0" font-size="13.5" fill="#b91c1c" text-anchor="start" font-weight="normal">The corner is tiny × tiny,</text>
+<text x="530.0" y="220.0" font-size="13.5" fill="#b91c1c" text-anchor="start" font-weight="normal">so it vanishes in the limit:</text>
+<text x="530.0" y="246.0" font-size="14" fill="#047857" text-anchor="start" font-weight="bold">d(uv) = u dv + v du</text>
+<text x="530.0" y="272.0" font-size="13.5" fill="#1f2937" text-anchor="start" font-weight="normal">Add it all up (integrate):</text>
+<text x="530.0" y="298.0" font-size="14" fill="#047857" text-anchor="start" font-weight="bold">[uv] = ∫ u dv + ∫ v du</text>
+</svg>

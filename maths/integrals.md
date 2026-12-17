@@ -650,6 +650,14 @@ height × width:
 Over a short time $dt$, the speed $v(t)$ barely changes, so the distance covered is about $v(t)\,dt$. Add up
 all those small distances and you have the whole trip: $\int_a^b v(t)\,dt$.
 
+The same "chop into pieces you can measure, then add them up" gives most of the famous formulas: the area of a
+circle from thin rings ($\int_0^R 2\pi r\,dr = \pi R^2$), the volumes of a cone and a sphere, the surface of a sphere,
+$\tfrac12 at^2$, $\tfrac12 mv^2$, escape velocity and more. See
+[formulas-from-integrals.md](formulas-from-integrals.md).
+
+Integrals over an infinite range, like $\int_1^\infty \frac{1}{x^2}\,dx = 1$, or up to a spike, like
+$\int_0^1 \frac{1}{\sqrt x}\,dx = 2$, are covered in [improper-integrals.md](improper-integrals.md).
+
 ## Summary
 
 | Step | What we have | In symbols |

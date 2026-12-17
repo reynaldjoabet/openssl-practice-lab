@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="Helvetica, Arial, sans-serif" role="img"><title>Three graphs where the integral is the area under a straight line. Distance under steady acceleration: a rectangle v0 t plus a triangle half a t squared. Spring work: a triangle half k x squared. Capacitor energy: a triangle half Q V.</title>
+<rect width="760" height="320" fill="#ffffff"/>
+<text x="380.0" y="26.0" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="bold">Physics formulas that are areas under a straight line</text>
+<rect x="45.0" y="193.3" width="156.5" height="51.7" fill="#dbeafe" fill-opacity="1" stroke="#3b82f6"/>
+<polygon points="45.0,193.3 201.5,97.2 201.5,193.3" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/>
+<line x1="45.0" y1="193.3" x2="201.5" y2="97.2" stroke="#b91c1c" stroke-width="2.5"/>
+<line x1="45.0" y1="245.0" x2="225.0" y2="245.0" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="45.0" y1="245.0" x2="45.0" y2="75.0" stroke="#1f2937" stroke-width="1.5"/>
+<text x="229.0" y="250.0" font-size="13" fill="#1f2937" text-anchor="start" font-weight="normal">t</text>
+<text x="45.0" y="69.0" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">v</text>
+<text x="123.3" y="219.9" font-size="13" fill="#1d4ed8" text-anchor="middle" font-weight="bold">v₀t</text>
+<text x="151.4" y="163.7" font-size="13" fill="#b45309" text-anchor="middle" font-weight="bold">½at²</text>
+<text x="201.5" y="97.2" font-size="13" fill="#b91c1c" text-anchor="middle" font-weight="bold">v₀ + at</text>
+<text x="135.0" y="50.0" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">distance, steady acceleration</text>
+<text x="135.0" y="285.0" font-size="13.5" fill="#1d4ed8" text-anchor="middle" font-weight="bold">s = v₀t + ½at²</text><text x="135.0" y="307.0" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">area under v(t) = v₀ + at</text>
+<polygon points="295.0,245.0 451.5,97.2 451.5,245.0" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/>
+<line x1="295.0" y1="245.0" x2="451.5" y2="97.2" stroke="#b91c1c" stroke-width="2.5"/>
+<line x1="295.0" y1="245.0" x2="475.0" y2="245.0" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="295.0" y1="245.0" x2="295.0" y2="75.0" stroke="#1f2937" stroke-width="1.5"/>
+<text x="479.0" y="250.0" font-size="13" fill="#1f2937" text-anchor="start" font-weight="normal">x</text>
+<text x="295.0" y="69.0" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">F</text>
+<text x="401.4" y="200.7" font-size="13" fill="#b45309" text-anchor="middle" font-weight="bold">½kx²</text>
+<text x="451.5" y="97.2" font-size="13" fill="#b91c1c" text-anchor="middle" font-weight="bold">F = kx</text>
+<text x="385.0" y="50.0" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">work to stretch a spring</text>
+<text x="385.0" y="285.0" font-size="13.5" fill="#1d4ed8" text-anchor="middle" font-weight="bold">W = ½kx²</text><text x="385.0" y="307.0" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">area under F = kx</text>
+<polygon points="545.0,245.0 701.5,97.2 701.5,245.0" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/>
+<line x1="545.0" y1="245.0" x2="701.5" y2="97.2" stroke="#b91c1c" stroke-width="2.5"/>
+<line x1="545.0" y1="245.0" x2="725.0" y2="245.0" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="545.0" y1="245.0" x2="545.0" y2="75.0" stroke="#1f2937" stroke-width="1.5"/>
+<text x="729.0" y="250.0" font-size="13" fill="#1f2937" text-anchor="start" font-weight="normal">q</text>
+<text x="545.0" y="69.0" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="normal">V</text>
+<text x="651.4" y="200.7" font-size="13" fill="#b45309" text-anchor="middle" font-weight="bold">½QV</text>
+<text x="701.5" y="97.2" font-size="13" fill="#b91c1c" text-anchor="middle" font-weight="bold">V = q/C</text>
+<text x="635.0" y="50.0" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">energy in a capacitor</text>
+<text x="635.0" y="285.0" font-size="13.5" fill="#1d4ed8" text-anchor="middle" font-weight="bold">E = ½QV = ½CV²</text><text x="635.0" y="307.0" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">area under V = q/C</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 385" width="760" height="385" font-family="Helvetica, Arial, sans-serif" role="img"><title>Left: a triangle of base b and height h cut into horizontal strips of width b(1 - y/h), adding to half b h. Right: an ellipse with semi-axes a and b inside a dashed circle of radius a; each vertical strip is b/a times the circle's strip, so the area is pi a b.</title>
+<rect width="760" height="385" fill="#ffffff"/>
+<text x="380.0" y="26.0" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="bold">Flat shapes: add up thin strips</text>
+<polygon points="30.0,290.0 242.9,290.0 125.8,80.9" fill="#eff6ff" stroke="#1f2937" stroke-width="2"/>
+<rect x="82.7" y="164.5" width="95.8" height="10.5" fill="#b91c1c" fill-opacity="0.55" stroke="#b91c1c"/>
+<text x="136.5" y="310.0" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">base b</text>
+<text x="125.8" y="80.9" font-size="1" fill="#1f2937" text-anchor="middle" font-weight="normal"></text>
+<line x1="345.1" y1="290.0" x2="345.1" y2="80.9" stroke="#1f2937" stroke-width="1.2"/>
+<line x1="125.8" y1="80.9" x2="345.1" y2="80.9" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="242.9" y1="290.0" x2="345.1" y2="290.0" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="353.1" y="185.5" font-size="13" fill="#1f2937" text-anchor="start" font-weight="bold">h</text>
+<text x="186.8" y="174.8" font-size="12.5" fill="#b91c1c" text-anchor="start" font-weight="bold">width b(1 − y/h)</text>
+<text x="19.7" y="174.8" font-size="12.5" fill="#b91c1c" text-anchor="end" font-weight="normal">y</text>
+<line x1="30.0" y1="169.8" x2="82.7" y2="169.8" stroke="#b91c1c" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="200.0" y="345.0" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">triangle: strips across, dy thick</text>
+<text x="200.0" y="367.0" font-size="14" fill="#1d4ed8" text-anchor="middle" font-weight="bold">∫₀ʰ b(1 − y/h) dy = ½bh</text>
+
+<ellipse cx="580.0" cy="175.0" rx="132.4" ry="86.3" fill="#eff6ff" fill-opacity="1" stroke="#1f2937" stroke-width="2"/>
+<ellipse cx="580.0" cy="175.0" rx="132.4" ry="143.8" fill="none" fill-opacity="1" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="500.6" y="106.0" width="7.1" height="138.0" fill="#b91c1c" fill-opacity=".55" stroke="#b91c1c"/>
+<line x1="447.6" y1="175.0" x2="712.4" y2="175.0" stroke="#1f2937" stroke-width="1"/>
+<line x1="580.0" y1="261.2" x2="580.0" y2="88.7" stroke="#1f2937" stroke-width="1"/>
+<text x="646.2" y="191.0" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">a</text>
+<text x="572.0" y="131.9" font-size="13" fill="#1f2937" text-anchor="end" font-weight="bold">b</text>
+<text x="498.6" y="96.0" font-size="12.5" fill="#b91c1c" text-anchor="middle" font-weight="bold">height 2b√(1 − x²/a²)</text>
+<text x="580.0" y="345.0" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">ellipse: strips up, dx thick (dashed: circle of radius a)</text>
+<text x="580.0" y="367.0" font-size="14" fill="#1d4ed8" text-anchor="middle" font-weight="bold">each strip is b/a of the circle's → πa²·(b/a) = πab</text>
+</svg>

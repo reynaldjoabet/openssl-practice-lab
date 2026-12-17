@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 392" width="760" height="392" font-family="Helvetica, Arial, sans-serif" role="img"><title>Cross-section of a torus: a disk of radius r whose centre is R from a vertical axis. A thin vertical strip of the disk at distance x from the axis sweeps out a cylindrical shell. Adding the shells gives 2 pi squared R r squared.</title>
+<rect width="760" height="392" fill="#ffffff"/>
+<text x="380.0" y="26.0" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="bold">Volume of a torus: spin a disk around an axis, cut into cylindrical shells</text>
+<line x1="380.0" y1="325.6" x2="380.0" y2="54.4" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="380.0" y="48.4" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">axis</text>
+<circle cx="562.4" cy="190.0" r="91.2" fill="#eff6ff" fill-opacity="1" stroke="#1f2937" stroke-width="2"/>
+<circle cx="197.6" cy="190.0" r="91.2" fill="#eff6ff" fill-opacity="0.35" stroke="#1f2937" stroke-width="1"/>
+<rect x="603.4" y="111.9" width="9.1" height="156.3" fill="#b91c1c" fill-opacity=".6" stroke="#b91c1c"/>
+<rect x="147.5" y="111.9" width="9.1" height="156.3" fill="#b91c1c" fill-opacity=".25" stroke="#b91c1c" stroke-dasharray="3 3"/>
+<ellipse cx="380.0" cy="268.1" rx="223.4" ry="18.0" fill="none" fill-opacity="1" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="380.0" y1="299.4" x2="562.4" y2="299.4" stroke="#1f2937" stroke-width="1.2"/>
+<text x="471.2" y="315.4" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="bold">R (centre of the disk)</text>
+<line x1="562.4" y1="190.0" x2="471.2" y2="190.0" stroke="#1f2937" stroke-width="1.2"/>
+<text x="516.8" y="184.0" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">r</text>
+<text x="562.4" y="90.5" font-size="12.5" fill="#b91c1c" text-anchor="middle" font-weight="bold">shell at distance x: height 2√(r² − (x − R)²)</text>
+<text x="380.0" y="355.0" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="normal">Each strip of the disk sweeps out a thin cylindrical shell of volume 2πx · height · dx.</text>
+<text x="380.0" y="378.0" font-size="14" fill="#1d4ed8" text-anchor="middle" font-weight="bold">V = ∫ 2πx · 2√(r² − (x − R)²) dx = (πr²) · (2πR) = 2π²Rr²</text>
+</svg>

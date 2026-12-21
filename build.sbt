@@ -36,4 +36,4 @@ libraryDependencies ++= Seq(
 )
 
 // Source: https://mvnrepository.com/artifact/software.amazon.awssdk/kms
-libraryDependencies += "software.amazon.awssdk" % "kms" % "2.60.4"
+libraryDependencies += "software.amazon.awssdk" % "kms" % "2.61.3"

@@ -1,6 +1,6 @@
 import Dependencies._
 
-ThisBuild / scalaVersion := "3.9.0"
+ThisBuild / scalaVersion := "3.10.1"
 ThisBuild / version := "0.1.0-SNAPSHOT"
 
 ThisBuild / scalacOptions := Seq(
@@ -36,4 +36,4 @@ libraryDependencies ++= Seq(
 )
 
 // Source: https://mvnrepository.com/artifact/software.amazon.awssdk/kms
-libraryDependencies += "software.amazon.awssdk" % "kms" % "2.61.3"
+libraryDependencies += "software.amazon.awssdk" % "kms" % "2.61.7"
